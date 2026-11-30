@@ -1,0 +1,245 @@
+{
+  "info": {
+    "_postman_id": "644f0248-21c0-42f2-b041-18137377e80b",
+    "name": "Raízes do Nordeste – Testes QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56238684"
+  },
+  "item": [
+    {
+      "name": "CT03 – Pagamento aprovado",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/pagamentos/aprovado",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "pagamentos",
+            "aprovado"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "CT03 – Pagamento aprovado",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagamentos/aprovado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagamentos",
+                "aprovado"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\r\n  \"codigoPedido\": \"PED-0001\",\r\n  \"statusPagamento\": \"APROVADO\",\r\n  \"statusPedido\": \"Recebido\",\r\n  \"estoqueAtualizado\": true,\r\n  \"mensagem\": \"Pagamento aprovado. Pedido enviado para a cozinha.\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "CT04 – Pagamento recusado",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/pagamentos/recusado",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "pagamentos",
+            "recusado"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "CT04 – Pagamento recusado",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagamentos/recusado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagamentos",
+                "recusado"
+              ]
+            }
+          },
+          "status": "Payment Required",
+          "code": 402,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\r\n  \"codigoPedido\": null,\r\n  \"statusPagamento\": \"RECUSADO\",\r\n  \"statusPedido\": \"Não criado\",\r\n  \"estoqueAtualizado\": false,\r\n  \"mensagem\": \"Pagamento recusado. Verifique os dados ou escolha outra forma de pagamento.\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "CT05 – Falha no gateway",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/pagamentos/timeout",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "pagamentos",
+            "timeout"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "CT05 – Falha no gateway",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagamentos/timeout",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagamentos",
+                "timeout"
+              ]
+            }
+          },
+          "status": "Gateway Timeout",
+          "code": 504,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\r\n  \"codigoPedido\": null,\r\n  \"statusPagamento\": \"SEM_RESPOSTA\",\r\n  \"statusPedido\": \"Pendente - falha no pagamento\",\r\n  \"estoqueAtualizado\": false,\r\n  \"cobrancaDuplicada\": false,\r\n  \"permiteNovaTentativa\": true,\r\n  \"mensagem\": \"O serviço de pagamento não respondeu. Nenhuma cobrança foi feita. Tente novamente.\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "CT02 – Item sem estoque",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/pedidos/sem-estoque",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "pedidos",
+            "sem-estoque"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "CT02 – Item sem estoque",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pedidos/sem-estoque",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pedidos",
+                "sem-estoque"
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\r\n  \"codigoPedido\": null,\r\n  \"unidade\": \"Loja Recife - Boa Viagem\",\r\n  \"itemSolicitado\": \"Cuscuz recheado\",\r\n  \"disponibilidade\": \"Indisponível\",\r\n  \"pedidoEnviadoCozinha\": false,\r\n  \"mensagem\": \"Este item esgotou nesta unidade. Remova-o ou escolha outro produto para continuar.\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "CT08 – Acesso sem permissão",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/matriz/relatorios",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "matriz",
+            "relatorios"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "CT08 – Acesso sem permissão",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/matriz/relatorios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "matriz",
+                "relatorios"
+              ]
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\r\n  \"perfilUsuario\": \"Atendente de loja\",\r\n  \"recursoSolicitado\": \"Relatórios da matriz\",\r\n  \"acessoPermitido\": false,\r\n  \"dadosRetornados\": null,\r\n  \"tentativaRegistradaNoLog\": true,\r\n  \"mensagem\": \"Acesso negado. Seu perfil não tem permissão para este recurso.\"\r\n}"
+        }
+      ]
+    }
+  ]
+}
