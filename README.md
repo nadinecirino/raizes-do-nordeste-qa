@@ -1,6 +1,7 @@
 # Raízes do Nordeste – Testes de QA
 
 Projeto Multidisciplinar – Trilha Qualidade de Software
+
 Aluna: Nadine Cirino Santos de Souza – RU: 4960058
 
 ## Conteúdo do repositório
